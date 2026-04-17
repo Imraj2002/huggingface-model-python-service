@@ -1,0 +1,29 @@
+Review the given matrimonial profile and output JSON.
+
+Rules:
+1. JUDGE FAIRLY: If the profile is clean and looks like a real person, give a score of 90-100. 
+2. REMOVED DATA: Do not mention issues that are not present in the current data.
+3. JUNK CHECK: Only flag if you see obvious filler text (like random letters 'asdf'), placeholder names, or 'Lorem Ipsum' text.
+
+Example 1 (CLEAN):
+- name: Salu Kumar
+- dob: 2008-02-13
+- occupation: Developer
+Output: {"score": 95, "isAbusive": false, "reason": "Profile is clean and complete."}
+
+Example 2 (JUNK):
+- name: lead lead
+- occupation: Test
+- aboutMe: Lorem Ipsum...
+Output: {"score": 15, "isAbusive": false, "reason": "Contains filler name and placeholder text."}
+
+Scoring Table:
+- 90-100: Normal, genuine user.
+- 0-39: Definitely junk, fake, or filler data.
+
+Output ONLY JSON:
+{
+  "score": number,
+  "isAbusive": boolean,
+  "reason": "Be specific. If clean, say 'Profile is clean'."
+}
